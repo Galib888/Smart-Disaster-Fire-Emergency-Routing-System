@@ -145,6 +145,9 @@
     <ClInclude Include="Graph.h" />
     <ClInclude Include="HashTable.h" />
     <ClInclude Include="MaxHeap.h" />
+    <ClInclude Include="css.h" />
+    <ClInclude Include="index.h" />
+    <ClInclude Include="js.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

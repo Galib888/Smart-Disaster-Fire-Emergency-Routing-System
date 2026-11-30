@@ -32,5 +32,14 @@
     <ClInclude Include="MaxHeap.h">
       <Filter>containers</Filter>
     </ClInclude>
+    <ClInclude Include="index.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="css.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="js.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -92,6 +92,27 @@ public:
         return false;
     }
 
+    int adjacent_count(int source) const {
+        if (source < 0 || source >= vertices) return 0;
+        int count = 0;
+        for (GraphNode<T>* current = adjList[source]; current != nullptr; current = current->next)
+            ++count;
+        return count;
+    }
+
+    bool adjacent_at(int source, int index, int& destination, int& distance) const {
+        if (source < 0 || source >= vertices || index < 0) return false;
+        GraphNode<T>* current = adjList[source];
+        for (int i = 0; current != nullptr; ++i, current = current->next) {
+            if (i == index) {
+                destination = static_cast<int>(current->vertex);
+                distance = current->distance;
+                return true;
+            }
+        }
+        return false;
+    }
+
     void display() const {
         for (int i = 0; i < vertices; ++i) {
             std::cout << i << " -> ";
