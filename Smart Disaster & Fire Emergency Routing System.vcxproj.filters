@@ -35,5 +35,11 @@
     <ClInclude Include="Queue.h">
       <Filter>containers</Filter>
     </ClInclude>
+    <ClInclude Include="MaxHeap.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="MinHeap.h">
+      <Filter>containers</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
