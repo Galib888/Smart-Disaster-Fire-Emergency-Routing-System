@@ -23,22 +23,13 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="LinkedList.h">
-      <Filter>containers</Filter>
-    </ClInclude>
     <ClInclude Include="Graph.h">
       <Filter>containers</Filter>
     </ClInclude>
-    <ClInclude Include="Stack.h">
-      <Filter>containers</Filter>
-    </ClInclude>
-    <ClInclude Include="Queue.h">
+    <ClInclude Include="HashTable.h">
       <Filter>containers</Filter>
     </ClInclude>
     <ClInclude Include="MaxHeap.h">
-      <Filter>containers</Filter>
-    </ClInclude>
-    <ClInclude Include="MinHeap.h">
       <Filter>containers</Filter>
     </ClInclude>
   </ItemGroup>

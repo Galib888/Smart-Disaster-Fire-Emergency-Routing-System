@@ -1,5 +1,8 @@
 
-#include<iostream>
+#pragma once
+
+#include <iostream>
+#include <utility>
 
 using namespace std;
 
@@ -7,7 +10,7 @@ template <typename T>
 class MaxHeap;
 
 template <typename T>
-class Node {
+class MaxHeapNode {
 
 private:
 
@@ -15,7 +18,7 @@ private:
 
 public:
 
-    explicit Node(T value) : value(value) {}
+    explicit MaxHeapNode(T value) : value(value) {}
 
     friend class MaxHeap<T>;
 
@@ -26,7 +29,7 @@ class MaxHeap {
 
 private:
 
-    Node<T>** heap = nullptr;
+    MaxHeapNode<T>** heap = nullptr;
     int length = 0;
     int capacity = 10;
 
@@ -36,7 +39,7 @@ private:
 
             int parent = (index - 1) / 2;
 
-            if (heap[parent]->value >= heap[index]->value) {
+            if (!(heap[parent]->value < heap[index]->value)) {
 
                 break;
             }
@@ -57,12 +60,12 @@ private:
             int right = 2 * index + 2;
             int largest = index;
 
-            if (left < length && heap[left]->value > heap[largest]->value) {
+            if (left < length && heap[largest]->value < heap[left]->value) {
 
                 largest = left;
             }
 
-            if (right < length && heap[right]->value > heap[largest]->value) {
+            if (right < length && heap[largest]->value < heap[right]->value) {
 
                 largest = right;
             }
@@ -84,7 +87,7 @@ private:
 
         capacity *= 2;
 
-        Node<T>** newHeap = new Node<T>*[capacity];
+        MaxHeapNode<T>** newHeap = new MaxHeapNode<T>*[capacity];
 
         for (int i = 0; i < length; i++) {
 
@@ -102,7 +105,7 @@ public:
 
     MaxHeap() {
 
-        heap = new Node<T>*[capacity];
+        heap = new MaxHeapNode<T>*[capacity];
     }
 
     MaxHeap(const MaxHeap&) = delete;
@@ -135,7 +138,7 @@ public:
             resize();
         }
 
-        heap[length] = new Node<T>(value);
+        heap[length] = new MaxHeapNode<T>(value);
 
         heapify_up(length);
 
@@ -150,7 +153,7 @@ public:
             return false;
         }
 
-        Node<T>* temp = heap[0];
+        MaxHeapNode<T>* temp = heap[0];
 
         heap[0] = heap[length - 1];
 
