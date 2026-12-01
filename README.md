@@ -16,7 +16,6 @@ All data structures are implemented from scratch without using STL containers.
 - [x] Custom Graph (25/11/2026)
 - [x] Template-based Graph (26/11/2026)
 - [x] Custom Max Heap (30/11/2026)
-- [x] Custom Hash Table (30/11/2026)
 - [x] Emergency Routing Integration (30/11/2026)
 
 *This project is still under development.*
