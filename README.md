@@ -18,4 +18,3 @@ All data structures are implemented from scratch without using STL containers.
 - [x] Custom Max Heap (30/11/2026)
 - [x] Emergency Routing Integration (30/11/2026)
 
-*This project is still under development.*
