@@ -58,12 +58,10 @@ private:
     }
 
 public:
-    explicit Graph(int vertexCount) : adjList(nullptr), vertices(vertexCount > 0 ? vertexCount : 0), edges(0) {
+    Graph(int vertexCount) : adjList(nullptr), vertices(vertexCount > 0 ? vertexCount : 0), edges(0) {
         adjList = new GraphNode<T>*[vertices]();
     }
 
-    Graph(const Graph&) = delete;
-    Graph& operator=(const Graph&) = delete;
 
     int vertex_count() const { return vertices; }
     int edge_count() const { return edges; }
@@ -101,7 +99,7 @@ public:
         }
     }
 
-    // Brute-force search of every simple path. The caller provides vertex_count() path entries.
+    // Brute-force search
     bool brute_force_shortest_path(int source, int destination, int* path,
                                    int& pathLength, int& totalDistance) const {
         pathLength = 0;

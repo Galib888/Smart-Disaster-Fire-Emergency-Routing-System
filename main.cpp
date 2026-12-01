@@ -4,7 +4,6 @@
 #include <string>
 
 #include "Graph.h"
-#include "HashTable.h"
 #include "MaxHeap.h"
 
 using namespace std;
@@ -48,6 +47,34 @@ const string LOCATION_NAMES[] = {
 
 const int LOCATION_COUNT = sizeof(LOCATION_NAMES) / sizeof(LOCATION_NAMES[0]);
 
+const int RAJSHAHI_FIRE_STATION = 0;
+const int RAJSHAHI_NORTH_FIRE_STATION = 1;
+const int RAJSHAHI_UNIVERSITY_FIRE_STATION = 2;
+const int RAJSHAHI_MEDICAL_COLLEGE_HOSPITAL = 3;
+const int RAJSHAHI_COLLEGE = 4;
+const int VARENDRA_RESEARCH_MUSEUM = 5;
+const int SHAHEB_BAZAR_ZERO_POINT = 6;
+const int RAJSHAHI_RAILWAY_STATION = 7;
+const int RAJSHAHI_COURT_STATION = 8;
+const int PADMA_GARDEN_T_BANDH = 9;
+const int SHAHEED_AHM_KAMRUZZAMAN_PARK_AND_ZOO = 10;
+const int RAJSHAHI_UNIVERSITY_MAIN_GATE = 11;
+const int RAJSHAHI_UNIVERSITY_RAILWAY_STATION = 12;
+const int RUET = 13;
+const int RAJSHAHI_UNIVERSITY_BINODPUR_GATE = 14;
+const int SHAH_MAKHDUM_AIRPORT = 15;
+const int RAJSHAHI_CENTRAL_BUS_TERMINAL = 16;
+const int VARENDRA_UNIVERSITY = 17;
+const int DISTRICT_JUDGE_COURT = 18;
+const int BANGLADESH_BANK_RAJSHAHI_OFFICE = 19;
+
+int find_location_id(const string& name) {
+    for (int i = 0; i < LOCATION_COUNT; ++i) {
+        if (LOCATION_NAMES[i] == name) return i;
+    }
+    return -1;
+}
+
 void show_locations() {
     cout << "\nLocations (enter the exact name):\n";
 
@@ -56,12 +83,11 @@ void show_locations() {
     }
 }
 
-void show_route(Graph<int>& roads, const HashTable<string, int>& locations,
-    const string& fromName, const string& toName) {
-    int from = -1;
-    int to = -1;
+void show_route(Graph<int>& roads, const string& fromName, const string& toName) {
+    int from = find_location_id(fromName);
+    int to = find_location_id(toName);
 
-    if (!locations.get(fromName, from) || !locations.get(toName, to)) {
+    if (from < 0 || to < 0) {
         cout << "Unknown location.\n";
         return;
     }
@@ -87,17 +113,19 @@ void show_route(Graph<int>& roads, const HashTable<string, int>& locations,
     cout << "\nTotal distance: " << distance << " km\n";
 }
 
-void dispatch_request(Graph<int>& roads, const HashTable<string, int>& locations,
-    const RescueRequest& request) {
-    const int fireStations[] = { 0, 1, 2 };
+void dispatch_request(Graph<int>& roads, const RescueRequest& request) {
+    const int fireStations[] = {
+        RAJSHAHI_FIRE_STATION,
+        RAJSHAHI_NORTH_FIRE_STATION,
+        RAJSHAHI_UNIVERSITY_FIRE_STATION
+    };
 
     int bestPath[LOCATION_COUNT];
     int candidatePath[LOCATION_COUNT];
     int bestLength = 0;
     int bestDistance = (numeric_limits<int>::max)();
 
-    int destination = -1;
-    locations.get(request.location, destination);
+    const int destination = find_location_id(request.location);
 
     for (int station : fireStations) {
         int candidateLength = 0;
@@ -138,12 +166,6 @@ void dispatch_request(Graph<int>& roads, const HashTable<string, int>& locations
 }
 
 int main() {
-    HashTable<string, int> locations;
-
-    for (int i = 0; i < LOCATION_COUNT; i++) {
-        locations.put(LOCATION_NAMES[i], i);
-    }
-
     Graph<int> roads(LOCATION_COUNT);
 
     roads.add_edge(0, 9, 1);   // Fire Station to Padma Garden
@@ -225,7 +247,7 @@ int main() {
             cout << "Destination: ";
             getline(cin >> ws, to);
 
-            show_route(roads, locations, from, to);
+            show_route(roads, from, to);
         }
         else if (choice == 2) {
             RescueRequest request;
@@ -238,9 +260,7 @@ int main() {
             cout << "Incident location: ";
             getline(cin >> ws, request.location);
 
-            int locationId;
-
-            if (request.caller.empty() || !locations.get(request.location, locationId)) {
+            if (request.caller.empty() || find_location_id(request.location) < 0) {
                 cout << "Request not added.\n";
                 continue;
             }
@@ -271,7 +291,7 @@ int main() {
             }
 
             requests.pop();
-            dispatch_request(roads, locations, request);
+            dispatch_request(roads, request);
         }
         else if (choice == 4) {
             cout << "Roads are undirected.\n";

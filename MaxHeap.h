@@ -1,6 +1,5 @@
 
 #pragma once
-
 #include <iostream>
 #include <utility>
 
@@ -15,10 +14,13 @@ class MaxHeapNode {
 private:
 
     T value;
+    MaxHeapNode<T>* left = nullptr;
+    MaxHeapNode<T>* right = nullptr;
+    MaxHeapNode<T>* parent = nullptr;
 
 public:
 
-    explicit MaxHeapNode(T value) : value(value) {}
+     MaxHeapNode(T value) : value(value) {}
 
     friend class MaxHeap<T>;
 
@@ -29,86 +31,112 @@ class MaxHeap {
 
 private:
 
-    MaxHeapNode<T>** heap = nullptr;
+    MaxHeapNode<T>* root = nullptr;
     int length = 0;
-    int capacity = 10;
 
-    void heapify_up(int index) {
+    MaxHeapNode<T>* get_node(int index)  {
 
-        while (index > 0) {
+        if (index < 1 || root == nullptr) {
+            return nullptr;
+        }
 
-            int parent = (index - 1) / 2;
+        MaxHeapNode<T>* temp = root;
 
-            if (!(heap[parent]->value < heap[index]->value)) {
+        int mask = 1;
 
+        while (mask <= index / 2) {
+            mask *= 2;
+        }
+
+        mask /= 2;
+
+        while (mask > 0) {
+
+            if (index & mask) {
+
+                temp = temp->right;
+
+            }
+            else {
+
+                temp = temp->left;
+
+            }
+
+            if (temp == nullptr) {
+                return nullptr;
+            }
+
+            mask /= 2;
+
+        }
+
+        return temp;
+    }
+
+    void heapify_up(MaxHeapNode<T>* node) {
+
+        while (node->parent != nullptr) {
+
+            MaxHeapNode<T>* parent = node->parent;
+
+            if (!(parent->value < node->value)) {
                 break;
             }
 
-            swap(heap[parent], heap[index]);
+            swap(parent->value, node->value);
 
-            index = parent;
+            node = parent;
 
         }
 
     }
 
-    void heapify_down(int index) {
+    void heapify_down(MaxHeapNode<T>* node) {
 
-        while (true) {
+        while (node != nullptr) {
 
-            int left = 2 * index + 1;
-            int right = 2 * index + 2;
-            int largest = index;
+            MaxHeapNode<T>* largest = node;
 
-            if (left < length && heap[largest]->value < heap[left]->value) {
+            if (node->left != nullptr &&
+                largest->value < node->left->value) {
 
-                largest = left;
+                largest = node->left;
             }
 
-            if (right < length && heap[largest]->value < heap[right]->value) {
+            if (node->right != nullptr &&
+                largest->value < node->right->value) {
 
-                largest = right;
+                largest = node->right;
             }
 
-            if (largest == index) {
-
+            if (largest == node) {
                 break;
             }
 
-            swap(heap[index], heap[largest]);
+            swap(node->value, largest->value);
 
-            index = largest;
+            node = largest;
 
         }
 
     }
 
-    void resize() {
+    void destroy_tree(MaxHeapNode<T>* node) {
 
-        capacity *= 2;
-
-        MaxHeapNode<T>** newHeap = new MaxHeapNode<T>*[capacity];
-
-        for (int i = 0; i < length; i++) {
-
-            newHeap[i] = heap[i];
-
+        if (node == nullptr) {
+            return;
         }
 
-        delete[] heap;
+        destroy_tree(node->left);
+        destroy_tree(node->right);
 
-        heap = newHeap;
+        delete node;
 
     }
 
 public:
 
-    MaxHeap() {
-
-        heap = new MaxHeapNode<T>*[capacity];
-    }
-
-    MaxHeap(const MaxHeap&) = delete;
 
     int heap_size() const {
 
@@ -120,76 +148,95 @@ public:
         return length == 0;
     }
 
-    void display() const {
-
-        for (int i = 0; i < length; i++) {
-
-            cout << heap[i]->value << " ";
-
-        }
-
-        cout << endl;
-    }
-
     void insert(T value) {
 
-        if (length == capacity) {
-
-            resize();
-        }
-
-        heap[length] = new MaxHeapNode<T>(value);
-
-        heapify_up(length);
+        MaxHeapNode<T>* newNode = new MaxHeapNode<T>(value);
 
         length++;
+
+        if (root == nullptr) {
+
+            root = newNode;
+
+            return;
+        }
+
+        MaxHeapNode<T>* parent = get_node(length / 2);
+
+        newNode->parent = parent;
+
+        if (length % 2 == 0) {
+
+            parent->left = newNode;
+
+        }
+        else {
+
+            parent->right = newNode;
+
+        }
+
+        heapify_up(newNode);
 
     }
 
     bool pop() {
 
-        if (length == 0) {
-
+        if (root == nullptr) {
             return false;
         }
 
-        MaxHeapNode<T>* temp = heap[0];
+        MaxHeapNode<T>* last = get_node(length);
 
-        heap[0] = heap[length - 1];
+        if (length == 1) {
+
+            delete root;
+
+            root = nullptr;
+            length--;
+
+            return true;
+        }
+
+        root->value = last->value;
+
+        MaxHeapNode<T>* parent = last->parent;
+
+        if (parent->left == last) {
+
+            parent->left = nullptr;
+
+        }
+        else {
+
+            parent->right = nullptr;
+
+        }
+
+        delete last;
 
         length--;
 
-        delete temp;
-
-        if (length > 0) {
-
-            heapify_down(0);
-        }
+        heapify_down(root);
 
         return true;
     }
 
     bool peek(T& value) const {
 
-        if (length == 0) {
-
+        if (root == nullptr) {
             return false;
         }
 
-        value = heap[0]->value;
+        value = root->value;
 
         return true;
     }
 
     ~MaxHeap() {
 
-        for (int i = 0; i < length; i++) {
+        destroy_tree(root);
 
-            delete heap[i];
-
-        }
-
-        delete[] heap;
     }
 
 };

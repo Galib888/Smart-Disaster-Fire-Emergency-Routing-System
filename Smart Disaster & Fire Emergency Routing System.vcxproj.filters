@@ -26,9 +26,6 @@
     <ClInclude Include="Graph.h">
       <Filter>containers</Filter>
     </ClInclude>
-    <ClInclude Include="HashTable.h">
-      <Filter>containers</Filter>
-    </ClInclude>
     <ClInclude Include="MaxHeap.h">
       <Filter>containers</Filter>
     </ClInclude>
