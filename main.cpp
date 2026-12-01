@@ -10,7 +10,7 @@
 #include <string>
 
 #include "Graph.h"
-#include "HashTable.h"
+
 #include "MaxHeap.h"
 #include "css.h"
 #include "index.h"
@@ -55,9 +55,37 @@ const std::string LOCATION_NAMES[] = {
 
 const auto LOCATION_COUNT = sizeof(LOCATION_NAMES) / sizeof(LOCATION_NAMES[0]);
 
+const int RAJSHAHI_FIRE_STATION = 0;
+const int RAJSHAHI_NORTH_FIRE_STATION = 1;
+const int RAJSHAHI_UNIVERSITY_FIRE_STATION = 2;
+const int RAJSHAHI_MEDICAL_COLLEGE_HOSPITAL = 3;
+const int RAJSHAHI_COLLEGE = 4;
+const int VARENDRA_RESEARCH_MUSEUM = 5;
+const int SHAHEB_BAZAR_ZERO_POINT = 6;
+const int RAJSHAHI_RAILWAY_STATION = 7;
+const int RAJSHAHI_COURT_STATION = 8;
+const int PADMA_GARDEN_T_BANDH = 9;
+const int SHAHEED_AHM_KAMRUZZAMAN_PARK_AND_ZOO = 10;
+const int RAJSHAHI_UNIVERSITY_MAIN_GATE = 11;
+const int RAJSHAHI_UNIVERSITY_RAILWAY_STATION = 12;
+const int RUET = 13;
+const int RAJSHAHI_UNIVERSITY_BINODPUR_GATE = 14;
+const int SHAH_MAKHDUM_AIRPORT = 15;
+const int RAJSHAHI_CENTRAL_BUS_TERMINAL = 16;
+const int VARENDRA_UNIVERSITY = 17;
+const int DISTRICT_JUDGE_COURT = 18;
+const int BANGLADESH_BANK_RAJSHAHI_OFFICE = 19;
+
+int find_location_id(const std::string& name) {
+    for (int i = 0; i < static_cast<int>(LOCATION_COUNT); ++i) {
+        if (LOCATION_NAMES[i] == name) return i;
+    }
+    return -1;
+}
+
 struct ApplicationState {
     Graph<int>& roads;
-    const HashTable<std::string, int>& locations;
+
     MaxHeap<RescueRequest>& requests;
     int& nextRequestOrder;
 };
@@ -382,13 +410,17 @@ void handle_client(SOCKET client, ApplicationState& state) {
             send_response(client, 200, "application/json", "{\"ok\":false,\"message\":\"There are no pending rescue requests.\"}");
         } else {
             state.requests.pop();
-            const int fireStations[] = { 0, 1, 2 };
+            const int fireStations[] = {
+                RAJSHAHI_FIRE_STATION,
+                RAJSHAHI_NORTH_FIRE_STATION,
+                RAJSHAHI_UNIVERSITY_FIRE_STATION
+            };
             int bestRoute[LOCATION_COUNT];
             int candidateRoute[LOCATION_COUNT];
             int bestLength = 0;
             int bestDistance = (std::numeric_limits<int>::max)();
             int incidentLocation = -1;
-            state.locations.get(request.location, incidentLocation);
+            incidentLocation = find_location_id(request.location);
 
             for (int station : fireStations) {
                 int candidateLength = 0;
@@ -422,15 +454,13 @@ void handle_client(SOCKET client, ApplicationState& state) {
 }
 
 int main() {
-    HashTable<std::string, int> locations;
-    for (int i = 0; i < static_cast<int>(LOCATION_COUNT); ++i) locations.put(LOCATION_NAMES[i], i);
 
     Graph<int> roads(static_cast<int>(LOCATION_COUNT));
     add_sample_roads(roads);
 
     MaxHeap<RescueRequest> requests;
     int nextRequestOrder = 0;
-    ApplicationState state{ roads, locations, requests, nextRequestOrder };
+    ApplicationState state{ roads, requests, nextRequestOrder };
 
     WSADATA winsock;
     if (WSAStartup(MAKEWORD(2, 2), &winsock) != 0) {
