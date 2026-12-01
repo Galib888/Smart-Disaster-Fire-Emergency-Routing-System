@@ -221,8 +221,7 @@ int main() {
         cout << "\n1. Find shortest route\n"
             << "2. Add rescue request\n"
             << "3. Process highest priority request\n"
-            << "4. Display road map\n"
-            << "5. Show locations\n"
+            << "4. Show locations\n"
             << "0. Exit\n"
             << "Choose an option: ";
 
@@ -230,8 +229,6 @@ int main() {
 
         if (!(cin >> choice)) {
             cin.clear();
-            cin.ignore((numeric_limits<streamsize>::max)(), '\n');
-
             cout << "Enter a number from the menu.\n";
             continue;
         }
@@ -271,8 +268,6 @@ int main() {
                 request.priority < 1 || request.priority > 5) {
 
                 cin.clear();
-                cin.ignore((numeric_limits<streamsize>::max)(), '\n');
-
                 cout << "Priority must be a number from 1 to 5.\n";
                 continue;
             }
@@ -294,10 +289,6 @@ int main() {
             dispatch_request(roads, request);
         }
         else if (choice == 4) {
-            cout << "Roads are undirected.\n";
-            roads.display();
-        }
-        else if (choice == 5) {
             show_locations();
         }
         else if (choice == 0) {

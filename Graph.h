@@ -1,7 +1,7 @@
 #pragma once
 
 #include <iostream>
-#include <limits>
+#include <climits>
 
 template <typename T>
 class Graph;
@@ -43,7 +43,7 @@ private:
             int neighbor = static_cast<int>(edge->vertex);
             if (visited[neighbor]) continue;
 
-            const int maxDistance = (std::numeric_limits<int>::max)();
+            const int maxDistance = INT_MAX;
             if (currentDistance > maxDistance - edge->distance) continue;
 
             int nextDistance = currentDistance + edge->distance;
@@ -90,15 +90,6 @@ public:
         return false;
     }
 
-    void display() const {
-        for (int i = 0; i < vertices; ++i) {
-            std::cout << i << " -> ";
-            for (GraphNode<T>* current = adjList[i]; current != nullptr; current = current->next)
-                std::cout << current->vertex << " (" << current->distance << ") ";
-            std::cout << '\n';
-        }
-    }
-
     // Brute-force search
     bool brute_force_shortest_path(int source, int destination, int* path,
                                    int& pathLength, int& totalDistance) const {
@@ -111,7 +102,7 @@ public:
         int* currentPath = new int[vertices];
         int* bestPath = new int[vertices];
         int bestLength = 0;
-        int bestDistance = (std::numeric_limits<int>::max)();
+        int bestDistance = INT_MAX;
 
         visited[source] = true;
         currentPath[0] = source;
