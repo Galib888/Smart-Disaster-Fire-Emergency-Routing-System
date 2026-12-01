@@ -5,7 +5,7 @@ A C++ project for managing emergency situations using custom data structures and
 All data structures are implemented from scratch without using STL containers.
 
 ## Objectives
-- Find safe evacuation routes.
+- Find shortest routes.
 - Prioritize emergency rescue requests.
 - Manage emergency resources.
 - Analyze time and space complexity.
