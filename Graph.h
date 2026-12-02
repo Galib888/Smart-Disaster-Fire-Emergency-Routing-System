@@ -11,51 +11,53 @@ private:
     int vertices;
     int edges;
 
-    void search_paths(int current, int destination, bool* visited, int* currentPath,
-        int currentLength, int currentDistance, int* bestPath,
-        int& bestLength, int& bestDistance) const {
+    void search_paths(int current, int destination, bool* visited,
+        int* path, int length, int distance,
+        int* bestPath, int& bestLength, int& bestDistance) const {
 
+        
         if (current == destination) {
-            if (currentDistance < bestDistance) {
-                bestDistance = currentDistance;
-                bestLength = currentLength;
 
-                for (int i = 0; i < currentLength; ++i) {
-                    bestPath[i] = currentPath[i];
+            if (distance < bestDistance) {
+
+                bestDistance = distance;
+                bestLength = length;
+
+                for (int i = 0; i < length; i++) {
+                    bestPath[i] = path[i];
                 }
             }
+
             return;
         }
 
-        if (currentDistance >= bestDistance) return;
+        
+        if (distance >= bestDistance) return;
 
-        for (int neighbor = 0; neighbor < vertices; ++neighbor) {
+        
+        for (int i = 0; i < vertices; i++) {
 
-            int distance = adjMatrix[current][neighbor];
+            if (adjMatrix[current][i] == -1)
+                continue;
 
-            
-            if (distance == -1) continue;
+            if (visited[i])
+                continue;
 
-            
-            if (visited[neighbor]) continue;
+            int newDistance = distance + adjMatrix[current][i];
 
-            
-            if (currentDistance > INT_MAX - distance) continue;
-
-            int nextDistance = currentDistance + distance;
-
-            
-            if (nextDistance >= bestDistance) continue;
-
-            visited[neighbor] = true;
-            currentPath[currentLength] = neighbor;
-
-            search_paths(neighbor, destination, visited, currentPath,
-                currentLength + 1, nextDistance, bestPath,
-                bestLength, bestDistance);
+            if (newDistance >= bestDistance)
+                continue;
 
             
-            visited[neighbor] = false;
+            visited[i] = true;
+            path[length] = i;
+
+            search_paths(i, destination, visited, path,
+                length + 1, newDistance,
+                bestPath, bestLength, bestDistance);
+
+            
+            visited[i] = false;
         }
     }
 
