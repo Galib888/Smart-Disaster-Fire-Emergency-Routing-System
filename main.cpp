@@ -1,6 +1,6 @@
 
 #include <iostream>
-#include <limits>
+#include <climits>
 #include <string>
 
 #include "Graph.h"
@@ -123,7 +123,7 @@ void dispatch_request(Graph<int>& roads, const RescueRequest& request) {
     int bestPath[LOCATION_COUNT];
     int candidatePath[LOCATION_COUNT];
     int bestLength = 0;
-    int bestDistance = (numeric_limits<int>::max)();
+    int bestDistance = INT_MAX;
 
     const int destination = find_location_id(request.location);
 
